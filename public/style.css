@@ -1,0 +1,22 @@
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+.card {
+    border-radius: 16px;
+}
+
+.italic-joke {
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.animate-pop {
+    animation: popIn 0.4s ease-out;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Joke Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="bg-light">
+
+    <div class="container py-5" style="max-width: 650px;">
+        <header class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary">🎭 Identity Comedy Engine</h1>
+            <p class="text-muted">Discover your personality joke profile based on your name structure.</p>
+        </header>
+
+        <div class="card shadow-sm p-4 mb-4 border-0">
+            <form action="/generate-joke" method="POST">
+                <div class="mb-3">
+                    <label for="userName" class="form-label fw-semibold">Your Name</label>
+                    <input type="text" class="form-control form-control-lg" id="userName" name="userName" placeholder="Type your name here..." required>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="categoryOverride" class="form-label fw-semibold text-secondary">Category Filter (Optional)</label>
+                    <select class="form-select" id="categoryOverride" name="categoryOverride">
+                        <option value="auto" selected>✨ Auto-Assign by My Name Initials</option>
+                        <option value="Programming">💻 Tech / Programming</option>
+                        <option value="Pun">🃏 Word Puns</option>
+                        <option value="Spooky">👻 Spooky / Ghost</option>
+                    </select>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg fw-bold">Generate My Joke 🚀</button>
+                </div>
+            </form>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert alert-danger text-center shadow-sm" role="alert">
+                <strong>Attention:</strong> <%= error %>
+            </div>
+        <% } %>
+
+        <% if (joke) { %>
+            <div class="card shadow-sm border-start border-primary border-4 p-4 text-center bg-white animate-fade">
+                <h5 class="text-muted mb-3">
+                    Custom Comedy Profile for <span class="text-primary fw-bold"><%= userName %></span>
+                </h5>
+                <span class="badge bg-light text-primary border border-primary align-self-center mb-4 px-3 py-2 text-uppercase">
+                    Category Type: <%= assignedCategory %>
+                </span>
+
+                <% if (joke.type === 'single') { %>
+                    <h3 class="fw-normal text-dark my-2 italic-joke">"<%= joke.joke %>"</h3>
+                <% } %>
+
+                <% if (joke.type === 'twopart') { %>
+                    <h4 class="text-secondary fw-semibold mb-3">Q: <%= joke.setup %></h4>
+                    <hr class="w-25 mx-auto text-primary">
+                    <h3 class="text-primary fw-bold mt-2 animate-pop">A: <%= joke.delivery %></h3>
+                <% } %>
+            </div>
+        <% } %>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
